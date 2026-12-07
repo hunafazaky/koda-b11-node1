@@ -1,0 +1,23 @@
+{
+  "name": "koda-b11-node1",
+  "version": "1.0.0",
+  "description": "create music files with fs package",
+  "keywords": [
+    "node"
+  ],
+  "homepage": "https://github.com/hunafazaky/koda-b11-node1#readme",
+  "bugs": {
+    "url": "https://github.com/hunafazaky/koda-b11-node1/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hunafazaky/koda-b11-node1.git"
+  },
+  "license": "ISC",
+  "author": "hunafazaky",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
