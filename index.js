@@ -1,41 +1,37 @@
-const fs = require("node:fs");
+const fs = require("node:fs/promises");
+const path = require("node:path");
 
 const playlist = [
   {
     artist: "Michael Jackson",
     music: [
-      "Smooth Criminal.mp3",
-      "Billie Jean.mp3",
-      "Rock With You.mp3",
-      "Beat It.mp3",
-      "Thriller.mp3",
+      "Smooth Criminal",
+      "Billie Jean",
+      "Rock With You",
+      "Beat It",
+      "Thriller",
     ],
   },
   {
     artist: "Kenshi Yonezu",
     music: [
-      "Lemon.mp3",
-      "Peace Sign.mp3",
-      "Jane Doe.mp3",
-      "Kick Back.mp3",
-      "Iris Out.mp3",
+      "Lemon", "Peace Sign", "Jane Doe", "Kick Back", "Iris Out"
     ],
   },
   {
     artist: "LiSA",
     music: [
-      "Adamas.mp3",
-      "Crossing Field.mp3",
-      "Gurenge.mp3",
-      "Rising Hope.mp3",
-      "Oath Sign.mp3",
+      "Adamas", "Crossing Field", "Gurenge", "Rising Hope", "Oath Sign"
     ],
   },
 ];
 
 playlist.forEach((item) => {
-  item.music.forEach((music) => {
-    fs.writeFile(`${item.artist} - ${music}`, "", (error) => {
+  item.music.forEach(async (music) => {
+    const dirPath = path.join("Playlist", `${item.artist}`);
+    await fs.mkdir(dirPath, { recursive: true });
+    const musicPath = path.join(dirPath, `${item.artist} - ${music}.mp3`);
+    fs.writeFile(musicPath, "", (error) => {
       if (error === null) {
         console.log("New music successfully created.");
       } else {
